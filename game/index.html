@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Labyrinth — a night-garden maze</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">
+      <div id="game-title">Lantern Labyrinth</div>
+      <div id="level-name">Level 1 · Dawn Hedge</div>
+    </div>
+    <div class="stat"><span class="stat-label">TIME</span><span class="stat-value" id="hud-time">00:00.0</span></div>
+    <div class="stat"><span class="stat-label">STEPS</span><span class="stat-value" id="hud-steps">0</span></div>
+    <div class="stat"><span class="stat-label">GEMS</span><span class="stat-value" id="hud-gems">0/0</span></div>
+    <div class="stat"><span class="stat-label">KEY</span><span class="stat-value" id="hud-key">—</span></div>
+    <div class="stat"><span class="stat-label">HINTS</span><span class="stat-value" id="hud-hints">3</span></div>
+    <div class="stat score"><span class="stat-label">SCORE</span><span class="stat-value" id="hud-score">0</span></div>
+  </header>
+
+  <main id="stage">
+    <section id="maze-wrap">
+      <canvas id="maze-canvas" width="800" height="584"></canvas>
+      <div id="overlay" class="hidden">
+        <div id="overlay-card">
+          <div id="overlay-kicker">LANTERN LABYRINTH</div>
+          <h1 id="overlay-title">Find the golden exit</h1>
+          <p id="overlay-text"></p>
+          <div id="overlay-stars"></div>
+          <div id="overlay-stats"></div>
+          <div id="level-buttons"></div>
+          <div id="overlay-actions"></div>
+        </div>
+      </div>
+      <div id="toast" class="hidden"></div>
+    </section>
+
+    <aside id="side-panel">
+      <div class="panel-block">
+        <div class="panel-title">MINIMAP · fills as you explore</div>
+        <canvas id="minimap-canvas" width="304" height="152"></canvas>
+        <div id="explored-line">Explored 0%</div>
+      </div>
+      <div class="panel-block">
+        <div class="panel-title">OBJECTIVE</div>
+        <p id="objective">Reach the glowing EXIT door.</p>
+      </div>
+      <div class="panel-block" id="controls-block">
+        <button id="btn-hint" type="button">Compass hint (H)</button>
+        <button id="btn-restart" type="button">Restart level (R)</button>
+        <button id="btn-levels" type="button">Level select</button>
+        <button id="btn-demo" type="button">Watch demo walk</button>
+        <button id="btn-sound" type="button">Sound: on</button>
+      </div>
+      <div class="panel-block">
+        <div class="panel-title">LEGEND</div>
+        <ul id="legend">
+          <li><span class="dot dot-player"></span>You, the lantern-bearer</li>
+          <li><span class="dot dot-exit"></span>Golden EXIT door</li>
+          <li><span class="dot dot-key"></span>Brass key &amp; gate</li>
+          <li><span class="dot dot-gem"></span>Star gem (+50)</li>
+          <li><span class="dot dot-lantern"></span>Lantern oil (wider light)</li>
+          <li><span class="dot dot-mud"></span>Mud puddle (+3s, slow)</li>
+        </ul>
+        <p id="keys-line">Move: WASD / arrow keys, or click a neighbouring cell.<br>
+        Hold a key to keep walking. Wrong turns cost time —<br>
+        the clock never stops.</p>
+      </div>
+    </aside>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
